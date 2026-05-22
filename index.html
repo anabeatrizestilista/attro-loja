@@ -31,8 +31,8 @@
   .tab-btn.active::after { content: ''; position: absolute; bottom: -0.5px; left: 0; right: 0; height: 1.5px; background: var(--dourado); }
   .tab-btn:hover { color: var(--dourado-escuro); }
 
-  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
-  .product-card { background: var(--branco); border: 0.5px solid var(--cinza-claro); cursor: pointer; transition: border-color 0.3s, transform 0.2s; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .product-card { background: var(--branco); border: 0.5px solid var(--cinza-claro); transition: border-color 0.3s, transform 0.2s; }
   .product-card:hover { border-color: var(--dourado); transform: translateY(-2px); }
   .product-image { height: 180px; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; border-bottom: 0.5px solid var(--cinza-claro); }
   .img-consultoria { background: #1A1714; color: var(--dourado); }
@@ -40,12 +40,19 @@
   .img-peca { background: #F0EBE3; color: var(--nude); }
   .product-info { padding: 20px 18px; }
   .product-cat { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--dourado); margin-bottom: 8px; }
-  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--preto); margin-bottom: 6px; line-height: 1.3; }
-  .product-desc { font-size: 10px; color: var(--cinza); line-height: 1.7; margin-bottom: 16px; letter-spacing: 0.3px; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--preto); margin-bottom: 8px; line-height: 1.3; }
+  .product-desc { font-size: 10px; color: var(--cinza); line-height: 1.8; margin-bottom: 16px; letter-spacing: 0.3px; }
+  .product-includes { font-size: 9px; color: var(--dourado-escuro); letter-spacing: 1px; line-height: 1.7; margin-bottom: 16px; border-left: 1.5px solid var(--dourado); padding-left: 10px; }
   .product-footer { display: flex; align-items: center; justify-content: space-between; }
-  .product-price { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--preto); }
-  .add-btn { background: var(--preto); color: var(--offwhite); border: none; font-family: 'Montserrat', sans-serif; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; padding: 9px 16px; cursor: pointer; transition: background 0.2s; }
+  .product-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--preto); }
+  .add-btn { background: var(--preto); color: var(--offwhite); border: none; font-family: 'Montserrat', sans-serif; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; padding: 10px 16px; cursor: pointer; transition: background 0.2s; }
   .add-btn:hover { background: var(--dourado-escuro); }
+
+  .em-breve-section { text-align: center; padding: 80px 20px; }
+  .em-breve-icon { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--dourado); margin-bottom: 16px; }
+  .em-breve-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; letter-spacing: 3px; color: var(--preto); margin-bottom: 10px; }
+  .em-breve-sub { font-size: 10px; letter-spacing: 3px; color: var(--cinza); text-transform: uppercase; line-height: 1.8; }
+  .divider-gold { width: 40px; height: 0.5px; background: var(--dourado); margin: 20px auto; }
 
   .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--preto); z-index: 100; transform: translateY(100%); transition: transform 0.3s; }
   .cart-bar.visible { transform: translateY(0); }
@@ -85,7 +92,6 @@
   .success-modal { text-align: center; }
   .success-icon { font-size: 36px; color: var(--dourado); margin-bottom: 16px; }
   .success-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; letter-spacing: 2px; margin-bottom: 10px; }
-  .divider-line { width: 40px; height: 0.5px; background: var(--dourado); margin: 20px auto; }
   .success-msg { font-size: 12px; color: var(--cinza); letter-spacing: 0.5px; line-height: 1.9; }
 
   footer { text-align: center; padding: 40px 0 20px; border-top: 0.5px solid var(--cinza-claro); margin-top: 60px; }
@@ -109,13 +115,11 @@
     <button class="tab-btn" onclick="filterCat('peca', this)">Peças</button>
   </div>
 
-  <div class="products-grid" id="grid"></div>
+  <div id="grid"></div>
 
   <footer>
     <div class="footer-logo">ATTRO</div>
-    <div>
-      <a class="footer-wpp" href="https://wa.me/5535997457405" target="_blank">WhatsApp (35) 9 9745-7405</a>
-    </div>
+    <div><a class="footer-wpp" href="https://wa.me/5535997457405" target="_blank">WhatsApp (35) 9 9745-7405</a></div>
     <div class="footer-copy">© 2025 ATTRO · Todos os direitos reservados</div>
   </footer>
 </div>
@@ -168,40 +172,89 @@
 
 <script>
 const produtos = [
-  { id:1, cat:'consultoria', nome:'Consultoria de Biótipo', desc:'Sessão individual para identificar seu biótipo e construir um guarda-roupa estratégico alinhado à sua silhueta.', preco:497, img:'img-consultoria', label:'Consultoria' },
-  { id:2, cat:'consultoria', nome:'Consultoria Completa', desc:'Processo completo: análise de biótipo, paleta de cor pessoal, estilo de vida e curadoria de peças-chave.', preco:897, img:'img-consultoria', label:'Consultoria' },
-  { id:3, cat:'guia', nome:'Guia de Biótipo Digital', desc:'Material exclusivo com análise dos cinco biótipos, guia de peças-chave e proporções para cada silhueta.', preco:197, img:'img-guia', label:'Guia de Biótipo' },
-  { id:4, cat:'guia', nome:'Guia Capsule Wardrobe', desc:'Como montar um guarda-roupa cápsula inteligente respeitando seu biótipo e lifestyle.', preco:147, img:'img-guia', label:'Guia de Biótipo' },
-  { id:5, cat:'peca', nome:'Blazer Estruturado Nude', desc:'Corte anatômico em tecido de alta gramatura. Disponível nos tamanhos P ao GG.', preco:690, img:'img-peca', label:'Peça' },
-  { id:6, cat:'peca', nome:'Calça Palazzo Off-White', desc:'Modelagem fluida de caimento perfeito. Tela italiana, cintura marcada, comprimento midi.', preco:490, img:'img-peca', label:'Peça' },
+  {
+    id: 1,
+    cat: 'guia',
+    nome: 'Guia de Biótipo + Teste',
+    desc: 'Descubra seu biótipo com um teste exclusivo e receba um material completo em PDF com análise das silhuetas, peças-chave para o seu corpo, o que valoriza e o que evitar, com referências visuais.',
+    includes: 'Teste de biótipo exclusivo · PDF completo · Entrega imediata',
+    preco: 97,
+    img: 'img-guia',
+    label: 'Guia Digital'
+  },
+  {
+    id: 2,
+    cat: 'guia',
+    nome: 'Guia Capsule Wardrobe',
+    desc: 'Aprenda a montar um guarda-roupa cápsula inteligente e versátil, construído especificamente para o seu biótipo. Nunca mais o "tenho tudo e nada para usar".',
+    includes: 'Método ATTRO de curadoria · Lista de peças essenciais · Paleta de neutros · PDF exclusivo',
+    preco: 197,
+    img: 'img-guia',
+    label: 'Guia Digital'
+  },
+  {
+    id: 3,
+    cat: 'consultoria',
+    nome: 'Consultoria de Biótipo',
+    desc: 'Sessão individual de 1h por videochamada. Identificação do seu biótipo, análise de proporções e cortes, peças-chave personalizadas para a sua silhueta.',
+    includes: 'Sessão de 1h ao vivo · Análise personalizada · PDF de acompanhamento entregue após a sessão',
+    preco: 497,
+    img: 'img-consultoria',
+    label: 'Consultoria'
+  },
+  {
+    id: 4,
+    cat: 'consultoria',
+    nome: 'Consultoria Completa',
+    desc: 'A experiência ATTRO completa. Processo aprofundado de transformação do seu estilo — do biótipo à peça certa na sua mão.',
+    includes: 'Sessão de 1h30 ao vivo · Biótipo + paleta de cores pessoal · Guarda-roupa cápsula personalizado · 15 dias de suporte via WhatsApp · 1 peça curada exclusivamente para você pela Bia',
+    preco: 997,
+    img: 'img-consultoria',
+    label: 'Consultoria Premium'
+  },
 ];
 
 let cart = [];
 let payMethod = 'Pix';
+let catAtiva = 'todos';
 
 function filterCat(cat, btn) {
+  catAtiva = cat;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const filtered = cat === 'todos' ? produtos : produtos.filter(p => p.cat === cat);
-  renderGrid(filtered);
+  renderGrid();
 }
 
-function renderGrid(lista) {
+function renderGrid() {
   const grid = document.getElementById('grid');
-  grid.innerHTML = (lista || produtos).map(p => `
+
+  if (catAtiva === 'peca') {
+    grid.innerHTML = `
+      <div class="em-breve-section">
+        <div class="em-breve-icon">✦</div>
+        <div class="em-breve-title">Em breve</div>
+        <div class="divider-gold"></div>
+        <div class="em-breve-sub">Peças curadas com inteligência de biótipo.<br>Uma seleção especial a caminho.</div>
+      </div>`;
+    return;
+  }
+
+  const filtered = catAtiva === 'todos' ? produtos : produtos.filter(p => p.cat === catAtiva);
+  grid.innerHTML = `<div class="products-grid">${filtered.map(p => `
     <div class="product-card">
       <div class="product-image ${p.img}">${p.label}</div>
       <div class="product-info">
         <div class="product-cat">${p.label}</div>
         <div class="product-name">${p.nome}</div>
         <div class="product-desc">${p.desc}</div>
+        <div class="product-includes">${p.includes}</div>
         <div class="product-footer">
           <div class="product-price">R$ ${p.preco.toLocaleString('pt-BR')}</div>
           <button class="add-btn" onclick="addToCart(${p.id})">Adicionar</button>
         </div>
       </div>
     </div>
-  `).join('');
+  `).join('')}</div>`;
 }
 
 function addToCart(id) {
@@ -269,9 +322,9 @@ function finalizarPedido() {
     <div class="success-modal">
       <div class="success-icon">✦</div>
       <div class="success-title">Pedido recebido</div>
-      <div class="divider-line"></div>
-      <div class="success-msg">Obrigada, ${nome.split(' ')[0]}.<br><br>Seu pedido de <strong>R$ ${total.toLocaleString('pt-BR')}</strong> via <strong>${payMethod}</strong> foi registrado.<br><br>Clique abaixo para finalizar pelo WhatsApp.</div>
-      <div class="divider-line"></div>
+      <div class="divider-gold" style="width:40px;height:0.5px;background:var(--dourado);margin:20px auto;"></div>
+      <div class="success-msg">Obrigada, ${nome.split(' ')[0]}.<br><br>Seu pedido de <strong>R$ ${total.toLocaleString('pt-BR')}</strong> via <strong>${payMethod}</strong> foi registrado.<br><br>Clique abaixo para finalizar pelo WhatsApp e receber todas as instruções.</div>
+      <div style="width:40px;height:0.5px;background:var(--dourado);margin:20px auto;"></div>
       <a href="https://wa.me/5535997457405?text=${msg}" target="_blank" style="display:block;width:100%;background:var(--dourado);color:var(--preto);text-align:center;padding:16px;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;text-decoration:none;margin-bottom:12px;">Ir para o WhatsApp</a>
       <button class="close-modal" onclick="window.location.reload()">Voltar à loja</button>
     </div>
